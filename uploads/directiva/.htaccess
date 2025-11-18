@@ -1,0 +1,15 @@
+# Denegar acceso a archivos PHP
+<Files *.php>
+    Deny from all
+</Files>
+
+# Permitir solo archivos de imagen
+<Files ~ "\.(?:jpg|jpeg|png|gif|webp)$">
+    Allow from all
+</Files>
+
+# Configurar headers de seguridad
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+</IfModule>

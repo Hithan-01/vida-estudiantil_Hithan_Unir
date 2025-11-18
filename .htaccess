@@ -1,0 +1,39 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /vida-estudiantil_Hithan/
+
+# PRIMERO: No tocar uploads - usar patrón con .*$
+RewriteRule ^uploads/.*$ - [L]
+
+# No rewrite si el archivo o directorio existe
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Galería de deportes sin .php (en raíz, no en cpanel)
+RewriteRule ^galeria-deportes/?$ galeria-deportes.php [L]
+
+# Mapear rutas /cpanel a la carpeta cpanel del proyecto (pero no galeria-deportes)
+RewriteRule ^cpanel/(?!galeria-deportes)(.*)$  cpanel/$1 [L,QSA]
+
+RewriteRule ^login/$  /cpanel/login\.php [L]
+
+RewriteRule ^configuracion/usuarios/(.*)$  /cpanel/pages/configuracion/usuarios/$1 [L]
+RewriteRule ^configuracion/password/$  /cpanel/pages/configuracion/password/ [L]
+RewriteRule ^biblioteca/(.*)$  /cpanel/pages/biblioteca/$1 [L]
+
+# Mi Club module  
+RewriteRule ^cpanel/mi-club/?$  /cpanel/pages/mi-club/ [L]
+RewriteRule ^cpanel/mi-club/editar/?$  /cpanel/pages/mi-club/editar.php [L]
+RewriteRule ^cpanel/mi-club/directiva/?$  /cpanel/pages/mi-club/directiva.php [L]
+
+# APIs Mi Club - Reglas específicas
+RewriteRule ^cpanel/assets/API/mi-club/obtener-miembro/([0-9]+)/?$  /cpanel/assets/API/mi-club/obtener-miembro-simple.php?id=$1 [L,QSA]
+RewriteRule ^cpanel/assets/API/mi-club/obtener-miembro-simple\.php$  /cpanel/assets/API/mi-club/obtener-miembro-simple.php [L,QSA]
+RewriteRule ^cpanel/assets/API/mi-club/actualizar-miembro-simple\.php$  /cpanel/assets/API/mi-club/actualizar-miembro-simple.php [L,QSA]
+RewriteRule ^cpanel/assets/API/mi-club/agregar-miembro-simple\.php$  /cpanel/assets/API/mi-club/agregar-miembro-simple.php [L,QSA]
+RewriteRule ^cpanel/assets/API/mi-club/eliminar-miembro-simple\.php$  /cpanel/assets/API/mi-club/eliminar-miembro-simple.php [L,QSA]
+
+RewriteRule ^example/(.*)$  /cpanel/pages/example/$1 [L]
+
+</IfModule>
